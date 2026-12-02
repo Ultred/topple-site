@@ -8,7 +8,11 @@
   <meta name="description" content="Pull a block, read it, stack it, and don't knock it down. Topple is a kawaii block-tower party game for 1–4 players on one phone.">
   <meta property="og:title" content="Topple">
   <meta property="og:description" content="Pull it. Read it. Stack it. Don't drop it. A cosy block-tower party game.">
-  <meta property="og:image" content="/assets/og.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://topple-ten.vercel.app/">
+  <meta property="og:image" content="https://topple-ten.vercel.app/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fef3df">
   <link rel="icon" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,20 +23,21 @@
 <div class="wrap">
   <div class="top">
     <a class="brand" href="/"><img src="/assets/icon.png" alt=""><span>Topple</span></a>
-    <nav><a href="#how">How it plays</a><a href="/privacy/">Privacy</a></nav>
+    <nav><a href="#how">How it plays</a><a href="#faq">FAQ</a><a href="/privacy/">Privacy</a></nav>
   </div>
 
-  <div class="hero">
+  <section class="hero-section"><div class="hero">
     <div>
-      <img class="logo" src="/assets/logo.png" alt="Topple">
+      <img class="logo" src="/assets/logo.png" alt="Topple" width="900" height="373">
       <p class="tagline display">Pull it. Read it. Stack it. Don't drop it.</p>
       <p class="lead">A cosy block-tower party game full of nervous little faces. Pull blocks, find powers and sneaky
         attacks, and try not to be the one who knocks it all down.</p>
       <a class="btn" href="mailto:plumeandthrottle@gmail.com?subject=Topple%20tester">Be a tester <small>Android</small></a>
       <span class="soon">Coming soon to Google Play</span>
     </div>
-    <img class="hero-art" src="/assets/hero.jpg" alt="A wobbly tower of wooden blocks with cute faces, one block sliding out">
+    <img class="hero-art" src="/assets/hero.jpg" width="922" height="1024" fetchpriority="high" alt="A wobbly tower of wooden blocks with cute faces, one block sliding out">
   </div>
+</section>
 </div>
 
 <section class="band" id="how">
@@ -42,25 +47,25 @@
       and every one of them is nervous.</p>
     <div class="steps">
       <div class="reveal step">
-        <div class="phone"><img src="/assets/shot_pull.jpg" alt="Pulling a block out of the tower" loading="lazy"></div>
+        <div class="phone"><img src="/assets/shot_pull.jpg" width="405" height="878" alt="Pulling a block out of the tower" loading="lazy"></div>
         <span class="num">1</span>
         <h3>Pull</h3>
         <p>Slide a block out slowly. Too fast and the tower wobbles.</p>
       </div>
       <div class="reveal step">
-        <div class="phone"><img src="/assets/shot_reveal.jpg" alt="A block reveals a power" loading="lazy"></div>
+        <div class="phone"><img src="/assets/shot_reveal.jpg" width="405" height="878" alt="A block reveals a power" loading="lazy"></div>
         <span class="num">2</span>
         <h3>Read</h3>
         <p>Some blocks hide powers, some hide traps, one might be a bomb.</p>
       </div>
       <div class="reveal step">
-        <div class="phone"><img src="/assets/shot_attack.jpg" alt="Choosing a friend to attack" loading="lazy"></div>
+        <div class="phone"><img src="/assets/shot_stack.jpg" alt="Lining a block up on top of the tower" width="405" height="878" loading="lazy"></div>
         <span class="num">3</span>
         <h3>Stack</h3>
-        <p>Place it on top, or throw an attack at a friend first.</p>
+        <p>Line it up on top. A centred drop scores a Perfect +1.</p>
       </div>
       <div class="reveal step">
-        <div class="phone"><img src="/assets/shot_topple.jpg" alt="The tower toppling over" loading="lazy"></div>
+        <div class="phone"><img src="/assets/shot_topple.jpg" width="405" height="878" alt="The tower toppling over" loading="lazy"></div>
         <span class="num">4</span>
         <h3>Don't drop it</h3>
         <p>Whoever topples the tower loses. Everyone screams.</p>
@@ -103,6 +108,30 @@
       <div class="reveal mode"><h3><span class="dot" style="background: var(--leaf)"></span>Your rules</h3>
         <p>Classic, Party or Chaos, plus Truth or Dare blocks and your own house rules.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="reveal section-title">Questions</h2>
+    <p class="reveal section-sub">The things people ask us most.</p>
+    <div class="faq">
+      <details class="reveal"><summary>Is Topple free?</summary><p>Yes. Topple is free to play, with no accounts and no sign-ups.</p></details>
+      <details class="reveal"><summary>When can I play it?</summary><p>We're testing it with players on Android now and opening it on Google Play soon. Want to help test? Tap "Be a tester" and we'll send you an invite.</p></details>
+      <details class="reveal"><summary>Do I need the internet?</summary><p>No. Topple plays fully offline, so it's great for road trips, camping and game nights.</p></details>
+      <details class="reveal"><summary>How many people can play?</summary><p>Play alone against 1–3 friendly bots, or with 2–4 friends passing one phone around.</p></details>
+      <details class="reveal"><summary>What about iPhone?</summary><p>Android comes first. If enough people ask, iPhone is next, so tell us you want it.</p></details>
+      <details class="reveal"><summary>Does it collect my data?</summary><p>No. Everything stays on your phone. See our <a href="/privacy/">privacy policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap cta">
+    <img class="reveal cta-icon" src="/assets/icon.png" alt="" width="512" height="512" loading="lazy">
+    <h2 class="reveal section-title">Ready to pull the first block?</h2>
+    <p class="reveal section-sub">Be one of the first to play Topple on Android.</p>
+    <a class="reveal btn" href="mailto:plumeandthrottle@gmail.com?subject=Topple%20tester">Be a tester <small>Android</small></a>
   </div>
 </section>
 
