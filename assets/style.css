@@ -206,6 +206,36 @@ footer { padding: 32px 0 40px; text-align: center; color: var(--muted); font-siz
 .page-head h1 { font-size: 44px; }
 .page-head p { color: var(--muted); margin: 6px 0 0; }
 
+/* Join the test */
+.join-steps { list-style: none; padding: 0; margin: 0 auto 28px; max-width: 760px; display: grid; gap: 14px; }
+.join-step {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 22px 26px;
+}
+.join-step h2 { font-size: 24px; }
+.join-step p { margin: 4px 0 14px; color: var(--muted); }
+.join-step .btn { font-size: 18px; padding: 10px 22px; }
+.join-num {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  border: 3px solid var(--outline);
+  box-shadow: 0 4px 0 var(--outline);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+}
+.join-help h2 { margin-top: 18px; }
+
 /* Keyboard focus */
 a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 3px solid var(--sea); outline-offset: 4px; border-radius: 12px; }
 
