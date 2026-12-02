@@ -77,21 +77,30 @@
     <h2 class="reveal section-title">Powers and sneaky tricks</h2>
     <p class="reveal section-sub">Pull the right block and the game changes. Help yourself, or make your friends' next
       pull a lot harder.</p>
-    <div class="powers">
-      <div class="reveal power"><img src="/assets/powers/again.png" alt=""><b>Go again</b><span>Take another turn</span></div>
-      <div class="reveal power"><img src="/assets/powers/reverse.png" alt=""><b>Reverse</b><span>Flip the turn order</span></div>
-      <div class="reveal power"><img src="/assets/powers/safe.png" alt=""><b>Safe</b><span>A shield for your next pull</span></div>
-      <div class="reveal power"><img src="/assets/powers/dyn.png" alt=""><b>Dynamite</b><span>Blast one block away</span></div>
-      <div class="reveal power"><img src="/assets/powers/quake.png" alt=""><b>Quake</b><span>Shake the whole tower</span></div>
-      <div class="reveal power"><img src="/assets/powers/steal.png" alt=""><b>Steal</b><span>Swipe a friend's points</span></div>
-      <div class="reveal power attack"><img src="/assets/powers/double.png" alt=""><b>Double trouble</b><span>They pull twice</span></div>
-      <div class="reveal power attack"><img src="/assets/powers/choose.png" alt=""><b>You choose</b><span>Pick their block</span></div>
-      <div class="reveal power attack"><img src="/assets/powers/bottom.png" alt=""><b>Bottom only</b><span>Lowest third only</span></div>
-      <div class="reveal power attack"><img src="/assets/powers/blind.png" alt=""><b>Blindfold</b><span>Pull in the dark</span></div>
-      <div class="reveal power attack"><img src="/assets/powers/touch.png" alt=""><b>Touch move</b><span>Touch it, pull it</span></div>
-      <div class="reveal power attack"><img src="/assets/powers/speed.png" alt=""><b>Speed round</b><span>8 seconds. Go!</span></div>
+    <div class="towers">
+    <div class="tower help">
+      <h3 class="reveal">Powers <span>help you</span></h3>
+      <ul>
+        <li class="reveal block"><img src="/assets/powers/again.png" alt=""><span><b>Go again</b>Take another turn</span></li>
+        <li class="reveal block"><img src="/assets/powers/reverse.png" alt=""><span><b>Reverse</b>Flip the turn order</span></li>
+        <li class="reveal block"><img src="/assets/powers/safe.png" alt=""><span><b>Safe</b>A shield for your next pull</span></li>
+        <li class="reveal block"><img src="/assets/powers/dyn.png" alt=""><span><b>Dynamite</b>Blast one block away</span></li>
+        <li class="reveal block"><img src="/assets/powers/quake.png" alt=""><span><b>Quake</b>Shake the whole tower</span></li>
+        <li class="reveal block"><img src="/assets/powers/steal.png" alt=""><span><b>Steal</b>Swipe a friend's points</span></li>
+      </ul>
     </div>
-    <p class="legend reveal"><span class="key help"></span>Powers help you <span class="key hurt"></span>Attacks hit a friend</p>
+    <div class="tower hurt">
+      <h3 class="reveal">Attacks <span>hit a friend</span></h3>
+      <ul>
+        <li class="reveal block"><img src="/assets/powers/double.png" alt=""><span><b>Double trouble</b>They pull twice</span></li>
+        <li class="reveal block"><img src="/assets/powers/choose.png" alt=""><span><b>You choose</b>Pick their block</span></li>
+        <li class="reveal block"><img src="/assets/powers/bottom.png" alt=""><span><b>Bottom only</b>Lowest third only</span></li>
+        <li class="reveal block"><img src="/assets/powers/blind.png" alt=""><span><b>Blindfold</b>Pull in the dark</span></li>
+        <li class="reveal block"><img src="/assets/powers/touch.png" alt=""><span><b>Touch move</b>Touch it, pull it</span></li>
+        <li class="reveal block"><img src="/assets/powers/speed.png" alt=""><span><b>Speed round</b>8 seconds. Go!</span></li>
+      </ul>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -130,9 +139,11 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var el = e.target, row = Array.prototype.indexOf.call(el.parentNode.children, el);
+        var el = e.target, kids = el.parentNode.children, row = Array.prototype.indexOf.call(kids, el);
+        if (el.classList.contains("block")) row = kids.length - 1 - row;
         el.style.transitionDelay = Math.min(row, 6) * 60 + "ms";
         el.classList.add("in");
+        el.addEventListener("transitionend", function () { el.style.transitionDelay = ""; }, { once: true });
         io.unobserve(el);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
