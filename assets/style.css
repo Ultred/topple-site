@@ -88,6 +88,18 @@ a { color: var(--tomato); font-weight: 800; text-decoration-thickness: 2px; text
 .btn small { font-family: "Nunito", sans-serif; font-size: 14px; font-weight: 800; opacity: 0.9; }
 .soon { color: var(--muted); font-size: 15px; }
 
+/* Trailer, in a phone like the ones inside it */
+.trailer { padding: 64px 0 8px; text-align: center; }
+.trailer-phone {
+  width: min(380px, 86vw);
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 40px;
+  background: var(--outline);
+  box-shadow: 0 10px 0 rgba(90, 58, 34, 0.3), 0 30px 60px -20px rgba(42, 26, 22, 0.5);
+}
+.trailer-phone video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 30px; background: var(--night); }
+
 /* Feature banners: like store screenshots, one idea each */
 .banners {
   display: grid;
