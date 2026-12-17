@@ -1,6 +1,6 @@
 # Rules for agents working on topple-site
 
-The website for Topple, an Android block-tower party game by the studio Plume & Throttle. Plain static HTML and CSS served by the Cloudflare Worker `topple` at https://topple.plumethrottle.workers.dev. You are free to redesign the look and layout of the home page. Everything below must survive the redesign exactly; if a design idea needs one of these to change, stop and ask instead.
+The website for Topple, an Android block-tower party game by the studio Plume & Throttle. Plain static HTML and CSS served by the Cloudflare Worker `topple` at https://topple.plumethrottle.workers.dev. You are free to redesign the look and layout of the home page; the redesign brief is `docs/REDESIGN-BRIEF.md` (on `launch-ads`). Everything below must survive the redesign exactly; if a design idea needs one of these to change, stop and ask instead.
 
 ## Branches and deploys
 
@@ -13,6 +13,7 @@ The website for Topple, an Android block-tower party game by the studio Plume & 
 | Path | Rule |
 | --- | --- |
 | `/privacy/` (`privacy/index.html`) | The privacy policy Google Play, AdMob's consent message and the game's About screen link to. Don't edit its wording; restyle only if it keeps every sentence. Its address must stay `/privacy/`. |
+| `/terms/` (`terms/index.html`) | The Terms & Conditions. Same rule as the privacy policy: restyle only, keep every sentence and the address. |
 | `/app-ads.txt` | Must stay at the site root with exactly `google.com, pub-8494400364135673, DIRECT, f08c47fec0942fa0`. AdMob reads it; changing it stops ad revenue. |
 | `/updates/` | Generated from the game repo's CHANGELOG by a script; don't hand-edit its entries. |
 | `/join/` | Keep the address working (old tester links point to it). |
@@ -23,7 +24,7 @@ The website for Topple, an Android block-tower party game by the studio Plume & 
 
 - A `<title>`, `<meta name="description">` and the `og:title`, `og:description`, `og:type`, `og:url` and `og:image` tags.
 - The Google Play link, exactly: `https://play.google.com/store/apps/details?id=com.plumethrottle.topple` (main button near the top and again at the end), with "Contains ads · optional purchase" next to or under the main button. Google requires that the page doesn't hide that the game has ads and an in-app purchase.
-- A link to `/privacy/` in the footer, and the contact email `plumeandthrottle@gmail.com`.
+- Links to `/privacy/` and `/terms/` in the footer of every page, and the contact email `plumeandthrottle@gmail.com`.
 - "© 2026 Plume & Throttle" in the footer.
 - The FAQ answers about paying and data, in meaning: no account or purchase is needed to play every mode; ads are short rewarded videos you choose to watch; Remove ads is an optional one-time purchase; we collect nothing ourselves, and Google AdMob may use the advertising ID (with consent where the law requires it).
 
