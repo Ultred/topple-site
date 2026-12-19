@@ -5,26 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Topple Privacy Policy</title>
   <meta name="description" content="Privacy policy for Topple, a block-tower party game by Plume & Throttle.">
-  <link rel="icon" href="/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
+  <meta name="theme-color" content="#2a1a16">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
 </head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <a class="brand" href="/"><img src="/assets/icon.png" alt=""><span>Topple</span></a>
-    <nav><a href="/join/">Join the test</a><a href="/updates/">Updates</a><a href="/privacy/">Privacy</a></nav>
+<body id="top" class="inside privacy">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-bar wrap">
+    <a class="brand" href="/" aria-label="Topple by Plume &amp; Throttle, home"><img src="../assets/art/topple.webp" alt="" width="100" height="100">Plume &amp; Throttle</a>
+    <nav class="primary" id="navigation" aria-label="Main">
+      <a href="/#features">Gameplay</a>
+      <a href="/#pull">Try it</a>
+      <a href="/#modes">Modes</a>
+      <a href="/#powers">Powers</a>
+      <a href="/#truth">Truth or Dare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="store-short" href="https://play.google.com/store/apps/details?id=com.plumethrottle.topple" rel="noopener">Google Play <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></a>
+    <button class="menu-switch" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+      <span class="sr-only">Menu</span><i aria-hidden="true"></i>
+    </button>
   </div>
+</header>
+<main class="paper" id="main">
   <div class="page-head">
     <h1>Privacy Policy</h1>
-    <p>Topple by Plume &amp; Throttle · Effective 4 December 2026</p>
+    <p>Topple by Plume &amp; Throttle · Effective 19 December 2026</p>
   </div>
   <div class="doc">
-    <div class="summary"><strong>The short version:</strong> Topple does not collect, store on a server or share any personal information. There are no accounts, no
-      ads and no analytics, and the game never sends anything to us or over the internet. Play nearby, if you choose
-      to use it, connects only to other phones on your own Wi-Fi. Everything the game remembers stays on your device.</div>
+    <div class="summary"><strong>The short version:</strong> Topple has no accounts, and we (Plume &amp; Throttle) collect no
+      personal information ourselves and run no analytics of our own. The game has short rewarded ads that you choose to
+      watch, shown by Google AdMob, which may use your advertising ID, with your consent where the law requires it. Remove
+      ads is an optional one-time purchase handled by Google Play. Everything the game remembers stays on your device.</div>
 
     <h2>Who we are</h2>
     <p>Topple is made by Plume &amp; Throttle, an independent game studio. In this policy, "we" means Plume &amp;
@@ -35,12 +50,36 @@
     <ul>
       <li>your settings (sound, music, voices, vibration, shadows, graphics, reduced motion);</li>
       <li>your progress and stats (games played, house rules, which tips you've seen);</li>
-      <li>player names you type in and any custom Truth or Dare sets you create.</li>
+      <li>player names you type in and any custom Truth or Dare sets you create;</li>
+      <li>whether Remove ads is owned.</li>
     </ul>
-    <p>This file never leaves your device. We can't see it. Uninstalling the app or clearing its data deletes it.</p>
+    <p>We can't see this file. Uninstalling the app or clearing its data deletes it.</p>
 
     <h2>What we collect</h2>
-    <p>Nothing. The app doesn't send anything to us, and nothing goes over the internet.</p>
+    <p>Nothing ourselves. We have no accounts and no servers that receive your data, and we don't run analytics. The
+      only services that handle information are Google's, described below (ads and consent, purchases and Google Play).</p>
+
+    <h2>Ads and consent</h2>
+    <p>Topple shows rewarded ads only, through Google AdMob. You choose to watch one, either to unlock the "Game night"
+      Truth or Dare set or to get a second chance after a topple in a solo game. Ads never appear in the middle of a
+      turn.</p>
+    <p>To show and measure ads, AdMob may use the advertising ID of your phone, device and app information (such as
+      device type, operating system version and app version), how you interact with the ads, diagnostics and crash
+      information, and an approximate location worked out from your IP address. You can reset or delete your advertising
+      ID in your Android settings. To learn how Google uses this information, see
+      <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from
+      sites or apps that use our services</a>.</p>
+    <p>Our ad requests are not treated as child-directed, and we limit ads to content rated T (teen) or below.</p>
+    <p>We use Google's User Messaging Platform (UMP) to ask for consent. Players in the European Economic Area, the
+      United Kingdom and Switzerland are asked before any ad is requested. You can change your answer at any time in
+      Settings under "Privacy choices". That row shows only where the law requires the choice.</p>
+
+    <h2>Purchases</h2>
+    <p>Remove ads is an optional one-time purchase through Google Play Billing. It includes a second chance in every
+      solo game, the Game night set without ads, and making your own Truth or Dare sets. Google processes the payment
+      under its own <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a> and tells the app
+      whether Remove ads is owned. We never see your payment details. The game keeps only "Remove ads owned" on your
+      device.</p>
 
     <h2>Play nearby</h2>
     <p>Play nearby lets two to four phones on the same Wi-Fi (or a phone's hotspot) play one game together. It only
@@ -60,12 +99,24 @@
     <ul>
       <li><strong>Vibration</strong>, for the small buzzes when you pull and place blocks. You can turn vibration off
         in the game's Settings.</li>
-      <li><strong>Network access</strong> and <strong>view Wi-Fi and network connections</strong>, so Play nearby can
-        connect phones on the same Wi-Fi. Android calls the first one "full network access", but the game only uses
-        it to talk to phones on your own Wi-Fi.</li>
-      <li><strong>Receive Wi-Fi multicast</strong>, so a joining phone can find the host's game on some phones.</li>
+      <li><strong>Network access</strong>, <strong>view network connections</strong> and <strong>view Wi-Fi
+        connections</strong> (Internet, network and Wi-Fi state), used to show ads, check purchases with Google Play and
+        connect Play nearby phones.</li>
+      <li><strong>Receive Wi-Fi multicast</strong>, so a joining phone can find the host's game on some phones. Play
+        nearby stays on your local Wi-Fi.</li>
+      <li><strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), so AdMob can use your
+        advertising ID.</li>
+      <li><strong>Google Play billing</strong> (<code>com.android.vending.BILLING</code>), for the Remove ads
+        purchase.</li>
     </ul>
-    <p>The game uses no network until you open Play nearby.</p>
+    <p>Google's ad and Play code inside the app adds a few more: <strong>read basic phone state</strong> (Google's ad
+      SDK), <strong>prevent phone from sleeping</strong> and <strong>run foreground service</strong> (the Android task
+      scheduler the ad SDK uses for short background jobs) and <strong>check licence</strong> (Google Play's licence
+      check). None of them let the app or us see your calls, contacts, photos, files or location.</p>
+
+    <h2>Network use</h2>
+    <p>Quick play and Pass &amp; Play work without an internet connection. Play nearby needs the same Wi-Fi or a phone
+      hotspot. Watching an ad or buying Remove ads needs a connection.</p>
 
     <h2>Google Play</h2>
     <p>If you download Topple from Google Play, Google may collect information under its own
@@ -74,21 +125,42 @@
       performance statistics with us in the Play Console, which we use only to fix bugs. They don't identify you.</p>
 
     <h2>Children</h2>
-    <p>Topple is a party game for a general audience aged 13 and over. It is not directed at children under 13, and
-      since the app collects no personal information, it collects none from children either.</p>
+    <p>Topple is a party game for a general audience aged 13 and over. It is not directed at children under 13. Ads in
+      the app are not child-directed and are limited to content rated T. We don't knowingly collect personal
+      information from children, and since we collect none ourselves, there is none to delete.</p>
 
     <h2>Changes to this policy</h2>
-    <p>If a future version of Topple changes what it collects (for example, if we add optional ads), we'll update
-      this page before that version is released and change the date at the top.</p>
+    <p>If a future version of Topple changes what it collects or shares, we'll update this page before that version
+      is released and change the date at the top.</p>
 
     <h2>Contact</h2>
     <p>Questions about privacy or Topple? Email us at
       <a href="mailto:plumeandthrottle@gmail.com">plumeandthrottle@gmail.com</a>.</p>
   </div>
-</div>
-<footer class="wrap">
-  <p>Questions? <a href="mailto:plumeandthrottle@gmail.com">plumeandthrottle@gmail.com</a></p>
-  <p><a href="/">Topple</a> · © 2026 Plume &amp; Throttle</p>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="hello">
+      <div>
+        <h2>Say hello.</h2>
+        <a class="email" href="mailto:plumeandthrottle@gmail.com">plumeandthrottle@gmail.com <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></a>
+      </div>
+      <div class="install"><a class="pill play-store" href="https://play.google.com/store/apps/details?id=com.plumethrottle.topple" rel="noopener">Get it on Google Play <span class="circle"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></span></a><span class="disclosure">Contains ads · optional purchase</span></div>
+    </div>
+    <div class="closing">
+      <a class="brand" href="/" aria-label="Topple by Plume &amp; Throttle, home"><img src="../assets/art/topple.webp" alt="" width="100" height="100">Plume &amp; Throttle</a>
+      <nav aria-label="More about Topple">
+        <a href="/updates/">Updates</a>
+        <a href="/privacy/" aria-current="page">Privacy policy</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+      </nav>
+      <a class="back" href="#top">Back to top <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+    <div class="small-print">
+      <span>© 2026 Plume &amp; Throttle</span>
+      <button id="motion" type="button" hidden><svg class="glyph off" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg><svg class="glyph on" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></svg><span>Pause motion</span></button>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

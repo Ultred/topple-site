@@ -1,163 +1,465 @@
 <!doctype html>
 <html lang="en">
-<script>document.documentElement.classList.add("js")</script>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Topple: the cosy block-tower party game</title>
-  <meta name="description" content="Pull a block, read it, stack it, and don't knock it down. Topple is a kawaii block-tower party game for 1–4 players on one phone.">
+  <title>Topple · The cosy block-tower party game</title>
+  <meta name="description" content="Pull a block, read it and stack it on top. Play Topple on Android against bots, pass one phone around or play on up to four phones with friends.">
   <meta property="og:title" content="Topple">
-  <meta property="og:description" content="Pull it. Read it. Stack it. Don't drop it. A cosy block-tower party game by Plume & Throttle.">
+  <meta property="og:description" content="Pull it. Read it. Stack it. Don't drop it. A cosy block-tower party game by Plume &amp; Throttle.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://topple.plumethrottle.workers.dev/">
   <meta property="og:image" content="https://topple.plumethrottle.workers.dev/assets/og.jpg">
+  <meta property="og:image:alt" content="A little wooden block pulls on a tower of nervous faces in a lamplit room.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
+  <meta name="theme-color" content="#2a1a16">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <!-- File previews load fonts through CSS. Chromium blocks font preloads on file URLs. -->
+  <template id="fonts">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Fredoka.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Nunito.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Nunito-Bold.woff2" crossorigin>
+  </template>
+  <script>
+    if (location.protocol !== 'file:') document.head.append(document.getElementById('fonts').content);
+  </script>
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/art/room-small.webp 720w, assets/art/room-medium.webp 1080w, assets/art/room-wide.webp 1536w" imagesizes="(max-width: 700px) 120vw, (orientation: portrait) 110vw, 78vw">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
 </head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <a class="brand" href="/"><img src="/assets/icon.png" alt=""><span>Topple</span></a>
-    <nav><a href="#features">Features</a><a href="#powers">Powers</a><a href="#faq">FAQ</a><a href="/join/">Join</a><a href="/updates/">Updates</a></nav>
+<body id="top" class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-bar wrap">
+    <a class="brand" href="/" aria-label="Topple by Plume &amp; Throttle, home"><img src="assets/art/topple.webp" alt="" width="100" height="100">Plume &amp; Throttle</a>
+    <nav class="primary" id="navigation" aria-label="Main">
+      <a href="#features">Gameplay</a>
+      <a href="#pull">Try it</a>
+      <a href="#modes">Modes</a>
+      <a href="#powers">Powers</a>
+      <a href="#truth">Truth or Dare</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="store-short" href="https://play.google.com/store/apps/details?id=com.plumethrottle.topple" rel="noopener">Google Play <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></a>
+    <button class="menu-switch" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+      <span class="sr-only">Menu</span><i aria-hidden="true"></i>
+    </button>
   </div>
-
-  <header class="keyart">
-    <img class="keyart-img" src="/assets/keyart.jpg" width="1536" height="1024" fetchpriority="high"
-      alt="Kawaii wooden blocks in a cosy room at night: one heaves a block out of a leaning tower while another grins with a stick of dynamite">
-    <img class="keyart-logo" src="/assets/logo_kawaii.png" alt="Topple" width="910" height="377">
-  </header>
-  <p class="byline"><strong>Pull it. Read it. Stack it. Don't drop it.</strong> A Plume &amp; Throttle game.</p>
-  <div class="cta-row center">
-    <a class="btn" href="/join/">Join the test <small>Android</small></a>
-    <span class="soon">Testing now on Google Play</span>
-  </div>
-
-  <section class="trailer reveal" aria-labelledby="trailer-title">
-    <h2 class="section-title" id="trailer-title">Watch a round</h2>
-    <p class="section-sub">You vs Blue, one tower, one bomb. Sound on.</p>
-    <div class="trailer-phone">
-      <video src="/assets/trailer.mp4" poster="/assets/trailer-poster.jpg" controls playsinline preload="none"
-        width="720" height="1280" aria-label="Topple trailer: one round of You versus Blue"></video>
+</header>
+<main id="main">
+  <section class="opening" aria-labelledby="main-title">
+    <div class="stage">
+      <div class="camera">
+        <img src="assets/art/room-wide.webp" srcset="assets/art/room-small.webp 720w, assets/art/room-medium.webp 1080w, assets/art/room-wide.webp 1536w" sizes="(max-width: 700px) 120vw, (orientation: portrait) 110vw, 78vw"
+          class="scene" alt="Two little wooden blocks take on a leaning tower in a lamplit room. One tugs at a block while the other grins and lights a stick of dynamite."
+          width="1536" height="1024" fetchpriority="high">
+      </div>
+    </div>
+    <div class="opening-content wrap">
+      <svg width="0" height="0" class="hidden-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="painted-rim" color-interpolation-filters="sRGB" x="-10%" y="-15%" width="120%" height="130%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="4.2" result="outline"/>
+            <feFlood flood-color="#34141e" result="ink"/>
+            <feComposite in="ink" in2="outline" operator="in"/>
+            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+      <img class="wordmark" src="assets/art/title.webp" srcset="assets/art/title-small.webp 490w, assets/art/title.webp 910w"
+        sizes="(max-width: 700px) 50vw, 35vw" width="910" height="377" alt="Topple" fetchpriority="high">
+      <div class="invitation">
+        <h1 id="main-title"><span class="sr-only">Topple. </span>Pull it. Read it. <br>Stack it. <em>Don't drop it.</em></h1>
+        <p>A cosy block-tower party game for 1 to 4 players on Android.</p>
+        <div class="actions">
+          <div class="install"><a class="pill play-store" href="https://play.google.com/store/apps/details?id=com.plumethrottle.topple" rel="noopener">Get it on Google Play <span class="circle"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></span></a><span class="disclosure">Contains ads · optional purchase</span></div>
+          <a class="trailer-link" data-watch href="assets/trailer.mp4"><span class="circle"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></svg></span> Watch the trailer</a>
+        </div>
+      </div>
+      <a class="explore" href="#features">Scroll to play <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </div>
   </section>
 
-  <div class="banners" id="features">
-    <article class="reveal banner">
-      <div class="banner-copy">
-        <h2>Pull it slowly.<br><em>Don't drop it.</em></h2>
-        <img class="pose" src="/assets/poses/pull.png" alt="" loading="lazy">
+  <section id="features" class="trailer chapter" aria-labelledby="game-title">
+    <div class="wrap spread">
+      <div class="pitch">
+        <h2 id="game-title">One tower. <br>One rival.</h2>
+        <p>Take turns pulling a block, reading what’s on it and stacking it on top. Whoever topples the tower loses.</p>
+        <p>See how a round against Blue goes when a bomb shows up.</p>
+        <a class="pill dark" data-watch href="assets/trailer.mp4"><span class="circle"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></svg></span> Watch the trailer</a>
       </div>
-      <div class="banner-phone"><img src="/assets/shot_pull.jpg" alt="Pulling a block out of the tower" width="405" height="878" loading="lazy"></div>
-    </article>
-    <article class="reveal banner">
-      <div class="banner-copy">
-        <h2>Powers that<br><em>change the game</em></h2>
-        <img class="pose" src="/assets/poses/power.png" alt="" loading="lazy">
+      <figure class="film">
+        <a class="device poster" data-watch href="assets/trailer.mp4" aria-label="Watch the Topple trailer, 46 seconds">
+          <img src="assets/art/poster.webp" srcset="assets/art/poster-small.webp 414w, assets/art/poster.webp 720w"
+            sizes="(max-width: 700px) 58vw, 24vw" alt="Stealing two points from Blue during a match" width="720" height="1280" loading="lazy">
+          <span class="start"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></svg></span>
+        </a>
+        <img class="plotter" src="assets/art/prank.webp" alt="" width="520" height="450" loading="lazy">
+        <img class="steal" src="assets/powers/steal.png" alt="" width="160" height="160" loading="lazy">
+        <figcaption>In-game footage<span aria-hidden="true"> · </span>0:46</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="pull" class="experiment chapter" aria-labelledby="pull-title">
+    <img class="panorama" src="assets/art/lamps.webp" alt="" width="1510" height="755" loading="lazy">
+    <div class="wrap spread">
+      <div class="explain">
+        <h2 id="pull-title">Pull a block.</h2>
+        <p>Slow and steady keeps the little faces calm. One quick tug and the whole tower starts to wobble.</p>
+        <p id="pull-help" hidden>Drag the gold block to the right or hold Space or Enter. Let go to see what you pulled.</p>
+        <button type="button" class="sound" aria-pressed="false" hidden>
+          <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M15.6 8.5a5 5 0 0 1 0 7m2.9-10a9.1 9.1 0 0 1 0 13"/></svg> <span>Sound off</span><span class="sr-only"> for blocks and cards</span>
+        </button>
       </div>
-      <div class="banner-phone"><img src="/assets/shot_reveal.jpg" alt="A block reveals a power" width="405" height="878" loading="lazy"></div>
-    </article>
-    <article class="reveal banner">
-      <div class="banner-copy">
-        <h2>Prank<br><em>your friends</em></h2>
-        <img class="pose" src="/assets/poses/prank.png" alt="" loading="lazy">
+      <div class="tabletop">
+        <div class="board">
+          <img class="wood-table" src="assets/art/table.webp" alt="" width="512" height="512" loading="lazy">
+          <img class="felt" src="assets/art/mat.webp" alt="" width="512" height="512" loading="lazy">
+          <div class="stack">
+            <div class="upper">
+              <div class="row plank top-row" aria-hidden="true">
+                <span class="surface"></span><span class="side"><span class="end-face">
+                  <img src="assets/art/smug.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/dizzy.webp" width="220" height="132" alt="" loading="lazy">
+                </span><span class="end-face">
+                  <img src="assets/art/calm.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/panic.webp" width="220" height="132" alt="" loading="lazy">
+                </span><span class="end-face">
+                  <img src="assets/art/sleepy.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/uneasy.webp" width="220" height="132" alt="" loading="lazy">
+                </span></span>
+              </div>
+              <div class="row ends" aria-hidden="true">
+                <span class="side"></span>
+                <span class="end-face">
+                  <img src="assets/art/sleepy.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/worried.webp" width="220" height="132" alt="" loading="lazy">
+                </span>
+                <span class="end-face">
+                  <img src="assets/art/uneasy.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/scream.webp" width="220" height="132" alt="" loading="lazy">
+                </span>
+                <span class="end-face">
+                  <img src="assets/art/calm.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/panic.webp" width="220" height="132" alt="" loading="lazy">
+                </span>
+              </div>
+            </div>
+            <div class="row slot">
+              <span class="side" aria-hidden="true"></span>
+              <button class="handle" type="button" aria-describedby="pull-help" disabled>
+                <span class="surface"></span>
+                <span class="short-side" aria-hidden="true"><span class="end-face">
+                  <img src="assets/art/gold_star.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/strain.webp" width="220" height="132" alt="" loading="lazy">
+                </span></span>
+                <span class="inscription">Pull<span class="sr-only"> the gold block</span> <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+              </button>
+            </div>
+            <div class="row ends base-row" aria-hidden="true">
+              <span class="side"></span>
+              <span class="end-face">
+                  <img src="assets/art/calm.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/uneasy.webp" width="220" height="132" alt="" loading="lazy">
+                </span>
+              <span class="end-face">
+                  <img src="assets/art/worried.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/panic.webp" width="220" height="132" alt="" loading="lazy">
+                </span>
+              <span class="end-face">
+                  <img src="assets/art/sleepy.webp" width="220" height="132" alt="" loading="lazy">
+                  <img class="startled" src="assets/art/dizzy.webp" width="220" height="132" alt="" loading="lazy">
+                </span>
+            </div>
+          </div>
+          <img class="finger" src="assets/art/finger.webp" alt="" width="210" height="210" loading="lazy">
+        </div>
+        <p class="pull-result" role="status" aria-live="polite" aria-atomic="true" hidden>Try a pull. It’s a taste of the game.</p>
+        <noscript><p>In Topple, pull a block slowly and read what’s on it.</p></noscript>
       </div>
-      <div class="banner-phone"><img src="/assets/shot_attack.jpg" alt="Choosing a friend to attack" width="405" height="878" loading="lazy"></div>
-    </article>
-    <article class="reveal banner">
-      <div class="banner-copy">
-        <h2>One phone.<br><em>Everyone plays.</em></h2>
-        <img class="pose" src="/assets/poses/party.png" alt="" loading="lazy">
-      </div>
-      <div class="banner-phone"><img src="/assets/shot_topple.jpg" alt="The tower toppling over" width="405" height="878" loading="lazy"></div>
-    </article>
-  </div>
-  <p class="blurb reveal">A party game for phones: take turns pulling blocks out of a wobbly tower full of nervous little
-    faces, find powers and sneaky attacks, and stack your block on top. Whoever topples the tower loses. Play against
-    friendly bots or pass one phone around with 2–4 friends, fully offline.</p>
-</div>
+    </div>
+  </section>
 
-<section class="powers-section" id="powers">
-  <div class="wrap">
-    <h2 class="reveal section-title">Powers and sneaky tricks</h2>
-    <p class="reveal section-sub">Pull the right block and the game changes. Help yourself, or make your friends' next
-      pull a lot harder.</p>
-    <div class="towers">
-    <div class="tower help">
-      <h3 class="reveal">Powers <span>help you</span></h3>
-      <ul>
-        <li class="reveal block"><img src="/assets/powers/again.png" alt=""><span><b>Go again</b>Take another turn</span></li>
-        <li class="reveal block"><img src="/assets/powers/reverse.png" alt=""><span><b>Reverse</b>Flip the turn order</span></li>
-        <li class="reveal block"><img src="/assets/powers/safe.png" alt=""><span><b>Safe</b>A shield for your next pull</span></li>
-        <li class="reveal block"><img src="/assets/powers/dyn.png" alt=""><span><b>Dynamite</b>Blast one block away</span></li>
-        <li class="reveal block"><img src="/assets/powers/quake.png" alt=""><span><b>Quake</b>Shake the whole tower</span></li>
-        <li class="reveal block"><img src="/assets/powers/steal.png" alt=""><span><b>Steal</b>Swipe a friend's points</span></li>
+  <section id="modes" class="ways chapter" aria-labelledby="modes-title">
+    <div class="wrap spread">
+      <h2 id="modes-title">Three ways <br>to play.</h2>
+      <fieldset class="mode-list">
+        <legend class="sr-only">Choose a mode to see its screen</legend>
+        <label id="quick-label">
+          <input type="radio" id="quick" aria-labelledby="quick-label" name="mode" value="quick" checked>
+          <span class="mode-name">Quick play <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          <span>Face 1 to 3 bots. Pick Easy, Normal or Hard.</span>
+        </label>
+        <label id="pass-label">
+          <input type="radio" id="pass" aria-labelledby="pass-label" name="mode" value="pass">
+          <span class="mode-name">Pass &amp; Play <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          <span>Play with 2 to 4 people on one phone. Pass it on after each turn.</span>
+        </label>
+        <label id="nearby-label">
+          <input type="radio" id="nearby" aria-labelledby="nearby-label" name="mode" value="nearby">
+          <span class="mode-name">Play nearby <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          <span>Connect 2 to 4 phones to the same Wi-Fi or a phone hotspot. One player hosts. The others enter the code.</span>
+        </label>
+      </fieldset>
+      <div class="fan">
+        <label class="device screen quick" for="quick">
+          <img src="assets/art/quick.webp" alt="Quick play against Blue, with a block sliding out of the tower" width="405" height="878" loading="lazy">
+        </label>
+        <label class="device screen pass" for="pass">
+          <img src="assets/art/pass.webp" alt="Pass &amp; Play setup with four human players and house rules" width="620" height="1343" loading="lazy">
+        </label>
+        <label class="device screen nearby" for="nearby">
+          <img src="assets/art/nearby.webp" alt="Play nearby lobby with options to host or join a game" width="620" height="1378" loading="lazy">
+        </label>
+      </div>
+    </div>
+  </section>
+  <section id="powers" class="powers chapter" aria-labelledby="powers-title">
+    <div class="wrap">
+      <div class="shelf-heading">
+        <h2 id="powers-title">Powers &amp; pranks.</h2>
+        <div class="strip-controls" hidden>
+          <span class="count" aria-hidden="true"></span>
+          <button type="button" class="round previous" aria-label="Previous power or attack" aria-controls="lineup"><svg class="glyph reverse" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" class="round next" aria-label="Next power or attack" aria-controls="lineup"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <p>Pull a power to help yourself or an attack to trip up a friend. Got the bomb? You can throw it to them, too.</p>
+      <ul id="lineup" class="lineup" tabindex="0" aria-label="Powers and attacks">
+        <li>
+          <img src="assets/powers/again.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Go again</h3>
+          <p>Pull one more block straight away.</p>
+          <span class="kind">Power</span>
+        </li>
+        <li>
+          <img src="assets/powers/reverse.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Reverse</h3>
+          <p>Play now goes the other way round.</p>
+          <span class="kind">Power</span>
+        </li>
+        <li>
+          <img src="assets/powers/quake.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Earthquake</h3>
+          <p>The tower shakes and gets a little wobblier.</p>
+          <span class="kind">Power</span>
+        </li>
+        <li>
+          <img src="assets/powers/safe.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Safe</h3>
+          <p>A shield that saves you once.</p>
+          <span class="kind">Power</span>
+        </li>
+        <li>
+          <img src="assets/powers/dyn.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Dynamite</h3>
+          <p>Tap any block to blow it out of the tower.</p>
+          <span class="kind">Power</span>
+        </li>
+        <li>
+          <img src="assets/powers/double.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Double trouble</h3>
+          <p>Pick a player to pull two blocks in a row.</p>
+          <span class="kind">Attack</span>
+        </li>
+        <li>
+          <img src="assets/powers/choose.png" alt="" width="160" height="160" loading="lazy">
+          <h3>You choose</h3>
+          <p>Pick a player, then tap the block they must pull.</p>
+          <span class="kind">Attack</span>
+        </li>
+        <li>
+          <img src="assets/powers/bottom.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Bottom only</h3>
+          <p>They can only pull from the bottom third.</p>
+          <span class="kind">Attack</span>
+        </li>
+        <li>
+          <img src="assets/powers/blind.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Blindfold</h3>
+          <p>They pull in the dark with only a small torch.</p>
+          <span class="kind">Attack</span>
+        </li>
+        <li>
+          <img src="assets/powers/steal.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Steal</h3>
+          <p>Pick a player and take 2 of their points.</p>
+          <span class="kind">Attack</span>
+        </li>
+        <li>
+          <img src="assets/powers/touch.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Touch move</h3>
+          <p>The first block they touch is the one they must pull.</p>
+          <span class="kind">Attack</span>
+        </li>
+        <li>
+          <img src="assets/powers/speed.png" alt="" width="160" height="160" loading="lazy">
+          <h3>Speed round</h3>
+          <p>They get only 8 seconds to pull.</p>
+          <span class="kind">Attack</span>
+        </li>
       </ul>
+      <span role="status" class="sr-only strip-status"></span>
     </div>
-    <div class="tower hurt">
-      <h3 class="reveal">Attacks <span>hit a friend</span></h3>
-      <ul>
-        <li class="reveal block"><img src="/assets/powers/double.png" alt=""><span><b>Double trouble</b>They pull twice</span></li>
-        <li class="reveal block"><img src="/assets/powers/choose.png" alt=""><span><b>You choose</b>Pick their block</span></li>
-        <li class="reveal block"><img src="/assets/powers/bottom.png" alt=""><span><b>Bottom only</b>Lowest third only</span></li>
-        <li class="reveal block"><img src="/assets/powers/blind.png" alt=""><span><b>Blindfold</b>Pull in the dark</span></li>
-        <li class="reveal block"><img src="/assets/powers/touch.png" alt=""><span><b>Touch move</b>Touch it, pull it</span></li>
-        <li class="reveal block"><img src="/assets/powers/speed.png" alt=""><span><b>Speed round</b>8 seconds. Go!</span></li>
-      </ul>
-    </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="faq">
+  <section id="truth" class="truth chapter" aria-labelledby="truth-title">
+    <div class="wrap spread">
+      <div class="question-card">
+        <div class="paper-stack">
+          <div class="card">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="prompt" aria-live="polite" aria-atomic="true">
+              <strong>Truth</strong>
+              <p>What is a secret talent nobody here knows about?</p>
+              <span>Friends</span>
+            </div>
+            <button type="button" class="flip" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 9A8 8 0 0 0 6 6l-2 3m0 0V3m0 6h6m-6 6a8 8 0 0 0 14 3l2-3m0 0v6m0-6h-6"/></svg> Flip the card</button>
+          </div>
+        </div>
+        <img src="assets/art/party.webp" class="partier" width="515" height="501" alt="" loading="lazy">
+      </div>
+      <div class="truth-copy">
+        <h2 id="truth-title">Truth <br>or Dare?</h2>
+        <p>Play with the Friends, Family or Party sets. Every dare is optional. Skip any you don’t feel like doing: it costs 1 point.</p>
+        <p>Watch one rewarded ad to open Game night. Remove ads includes Game night and lets you make your own sets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq chapter" aria-labelledby="faq-title">
+    <div class="wrap spread">
+      <div class="faq-intro">
+        <h2 id="faq-title">Questions?</h2>
+        <img src="assets/art/power.webp" alt="" width="520" height="455" loading="lazy">
+      </div>
+      <div class="answers">
+        <details open>
+          <summary>Do I have to pay?</summary>
+          <p>No account or purchase is needed to play every mode. The ads are short rewarded videos you choose to watch. Remove ads is an optional one-time purchase.</p>
+        </details>
+        <details>
+          <summary>When can I play it?</summary>
+          <p>Right now, on Android. Topple is on <a href="https://play.google.com/store/apps/details?id=com.plumethrottle.topple" rel="noopener">Google Play</a> for players aged 13 and over.</p>
+        </details>
+        <details>
+          <summary>Do I need the internet?</summary>
+          <p>Quick play and Pass &amp; Play work without an internet connection. Play nearby needs the same Wi-Fi or a phone hotspot. Watching an ad or buying Remove ads needs a connection.</p>
+        </details>
+        <details>
+          <summary>How many people can play?</summary>
+          <p>In Quick play, it’s you against 1 to 3 bots. Pass &amp; Play is for 2 to 4 players on one phone. Play nearby connects 2 to 4 phones.</p>
+        </details>
+        <details>
+          <summary>What about iPhone?</summary>
+          <p>Topple is Android only for now. If you’d like an iPhone version, <a href="mailto:plumeandthrottle@gmail.com?subject=Topple%20on%20iPhone">let us know</a>.</p>
+        </details>
+        <details>
+          <summary>Does it collect my data?</summary>
+          <p>We collect nothing ourselves. Our <a href="/privacy/">privacy policy</a> explains how ads work. If you watch a rewarded video, Google AdMob may use your advertising ID, with your consent where the law requires it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
   <div class="wrap">
-    <h2 class="reveal section-title">Questions</h2>
-    <div class="faq">
-      <details class="reveal"><summary>Is Topple free?</summary><p>Yes. Topple is free to play, with no accounts and no sign-ups.</p></details>
-      <details class="reveal"><summary>When can I play it?</summary><p>We're testing it on Android right now. Anyone can join: see <a href="/join/">how to join the test</a>. It opens to everyone on Google Play soon after.</p></details>
-      <details class="reveal"><summary>Do I need the internet?</summary><p>No. Topple plays fully offline, so it's great for road trips, camping and game nights.</p></details>
-      <details class="reveal"><summary>How many people can play?</summary><p>Play alone against 1–3 friendly bots, or with 2–4 friends passing one phone around.</p></details>
-      <details class="reveal"><summary>What about iPhone?</summary><p>Android comes first. If enough people ask, iPhone is next, so tell us you want it.</p></details>
-      <details class="reveal"><summary>Does it collect my data?</summary><p>No. Everything stays on your phone. See our <a href="/privacy/">privacy policy</a>.</p></details>
+    <div class="hello">
+      <div>
+        <h2>Say hello.</h2>
+        <a class="email" href="mailto:plumeandthrottle@gmail.com">plumeandthrottle@gmail.com <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></a>
+      </div>
+      <div class="install"><a class="pill play-store" href="https://play.google.com/store/apps/details?id=com.plumethrottle.topple" rel="noopener">Get it on Google Play <span class="circle"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></span></a><span class="disclosure">Contains ads · optional purchase</span></div>
+    </div>
+    <div class="closing">
+      <a class="brand" href="/" aria-label="Topple by Plume &amp; Throttle, home"><img src="assets/art/topple.webp" alt="" width="100" height="100">Plume &amp; Throttle</a>
+      <nav aria-label="More about Topple">
+        <a href="/updates/">Updates</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+      </nav>
+      <a class="back" href="#top">Back to top <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+    <div class="small-print">
+      <span>© 2026 Plume &amp; Throttle</span>
+      <button id="motion" type="button" hidden><svg class="glyph off" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg><svg class="glyph on" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></svg><span>Pause motion</span></button>
     </div>
   </div>
-</section>
-
-<section class="cta-section">
-  <div class="wrap cta">
-    <img class="reveal cta-icon" src="/assets/icon.png" alt="" width="512" height="512" loading="lazy">
-    <h2 class="reveal section-title">Ready to pull the first block?</h2>
-    <p class="reveal section-sub">Be one of the first to play Topple on Android.</p>
-    <a class="reveal btn" href="/join/">Join the test <small>Android</small></a>
-  </div>
-</section>
-
-<footer class="wrap">
-  <p>Questions, bugs or ideas? <a href="mailto:plumeandthrottle@gmail.com">plumeandthrottle@gmail.com</a></p>
-  <p><a href="/privacy/">Privacy policy</a> · © 2026 Plume &amp; Throttle</p>
 </footer>
+<dialog id="cinema" aria-labelledby="trailer-title">
+  <div class="movie-bar">
+    <h2 id="trailer-title">Topple trailer</h2>
+    <form method="dialog"><button class="round" aria-label="Close trailer" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+  </div>
+  <video controls playsinline preload="none" width="720" height="1280" aria-label="Topple gameplay trailer">
+    <source src="assets/trailer.mp4" type="video/mp4">
+    <track src="assets/trailer.vtt" kind="captions" srclang="en" label="English">
+    <a href="assets/trailer.mp4">Open the trailer</a>
+  </video>
+  <a href="assets/trailer.mp4" class="video-direct" hidden>Open the trailer in a video player</a>
+</dialog>
+<!-- Chrome cannot read a separate caption track from a file URL.
+     Keep this local preview copy in sync with assets/trailer.vtt. -->
+<script type="text/vtt" id="preview-captions">WEBVTT
 
-<script>
-  (function () {
-    var items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target, kids = el.parentNode.children, row = Array.prototype.indexOf.call(kids, el);
-        if (el.classList.contains("block")) row = kids.length - 1 - row;
-        el.style.transitionDelay = Math.min(row, 6) * 60 + "ms";
-        el.classList.add("in");
-        el.addEventListener("transitionend", function () { el.style.transitionDelay = ""; }, { once: true });
-        io.unobserve(el);
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  })();
+00:00:00.100 --> 00:00:03.060
+[Light music. A wooden block slides.]
+Pull a block... and don't topple it.
+
+00:00:03.100 --> 00:00:05.370
+Stack it on top.
+[Wood clicks. Perfect! +1]
+
+00:00:05.500 --> 00:00:09.450
+[Chimes rise with each block.]
+Perfect. Again. And again!
+
+00:00:09.870 --> 00:00:12.300
+Four friends. One phone.
+
+00:00:12.400 --> 00:00:15.100
+And one... rival.
+[You versus Blue. 3 points to 5.]
+
+00:00:15.270 --> 00:00:18.750
+You steal two points.
+[You lead, 5 to 3.]
+
+00:00:18.870 --> 00:00:21.160
+Blue strikes back. Blindfolded.
+[The screen goes dark.]
+
+00:00:21.300 --> 00:00:23.400
+Then a block turns gold.
+
+00:00:23.450 --> 00:00:25.970
+Pull it out for plus two!
+[The score is 7 to 3.]
+
+00:00:26.130 --> 00:00:29.820
+[Truth or Dare?]
+Blue's block says... do the chicken.
+
+00:00:29.900 --> 00:00:33.220
+[Ticking]
+Then the bomb lands... on Blue.
+
+00:00:33.270 --> 00:00:35.700
+[The tower leans. Blocks clatter.]
+
+00:00:35.800 --> 00:00:38.120
+[Crash! Blue toppled it!]
+
+00:00:38.230 --> 00:00:40.950
+[Sigh] Sorry, Blue.
+
+00:00:41.100 --> 00:00:44.520
+Topple! Pull it. Read it. Stack it.
+[Offline · 1–4 players · Plume & Throttle]
+
+00:00:44.600 --> 00:00:46.080
+One more round?
 </script>
 </body>
 </html>
