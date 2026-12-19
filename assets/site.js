@@ -125,10 +125,6 @@
   // Keep each link's direct MP4 fallback for modified clicks and older browsers.
   const cinema = find('#cinema');
   const film = cinema.querySelector('video');
-  if (local) {
-    const copy = find('#preview-captions').textContent;
-    film.querySelector('track').src = URL.createObjectURL(new Blob([copy], { type: 'text/vtt' }));
-  }
   if (cinema.showModal) {
     let opener;
     for (const link of document.querySelectorAll('[data-watch]')) {
